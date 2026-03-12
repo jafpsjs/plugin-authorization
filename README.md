@@ -1,3 +1,3 @@
-# @jafps/plugin-template
+# @jafps/plugin-authorization
 
 Template repository for Fastify Plugin.

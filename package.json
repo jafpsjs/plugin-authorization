@@ -1,9 +1,8 @@
 {
-  "name": "@jafps/plugin-template",
+  "name": "@jafps/plugin-authorization",
   "version": "1.0.0",
-  "description": "",
+  "description": "Fastify plugin for handling authorization",
   "type": "module",
-  "private": true,
   "scripts": {
     "prebuild": "rimraf dist",
     "build": "tsc",
@@ -14,13 +13,26 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jafpsjs/plugin-template.git"
+    "url": "git+https://github.com/jafpsjs/plugin-authorization.git"
   },
   "bugs": {
-    "url": "https://github.com/jafpsjs/plugin-template/issues"
+    "url": "https://github.com/jafpsjs/plugin-authorization/issues"
   },
-  "homepage": "https://github.com/jafpsjs/plugin-template#readme",
-  "imports": {},
+  "homepage": "https://github.com/jafpsjs/plugin-authorization#readme",
+  "imports": {
+    "#ability": {
+      "import": "./dist/ability/index.js"
+    },
+    "#function": {
+      "import": "./dist/function/index.js"
+    },
+    "#hook": {
+      "import": "./dist/hook/index.js"
+    },
+    "#type": {
+      "import": "./dist/type/index.js"
+    }
+  },
   "exports": {
     ".": {
       "import": "./dist/index.js"
@@ -35,6 +47,7 @@
     "!dist/**/__tests__/**/*"
   ],
   "devDependencies": {
+    "@jafps/plugin-openapi": "^1.2.1",
     "@joshuaavalon/eslint-config-javascript": "^11.0.3",
     "@joshuaavalon/eslint-config-typescript": "^11.0.0",
     "@types/node": "^25.3.3",
@@ -46,6 +59,8 @@
     "typescript-eslint": "^8.56.1"
   },
   "dependencies": {
-    "fastify-plugin": "^5.1.0"
+    "@jafps/plugin-error": "^1.0.2",
+    "fastify-plugin": "^5.1.0",
+    "typebox": "^1.1.6"
   }
 }
