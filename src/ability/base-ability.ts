@@ -11,7 +11,7 @@ const optionsSchema = Type.Object({
 
 export type BaseAbilityOptions = Static<typeof optionsSchema>;
 
-export abstract class BaseAbility<T extends unknown[]> {
+export abstract class BaseAbility<T extends unknown[] = []> {
   readonly #id: string;
   readonly #description: string;
   readonly #name: string;
